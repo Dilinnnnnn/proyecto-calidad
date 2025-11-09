@@ -1,0 +1,23 @@
+# Dependencias del Proyecto - Calidad de Software
+# Historias de Usuario O1H1 y O1H2
+
+# Framework Web
+Flask==3.0.0
+Flask-CORS==4.0.0
+
+# Seguridad y Autenticación
+bcrypt==4.1.1
+PyJWT==2.8.0
+
+# Base de Datos
+# SQLite viene incluido en Python
+
+# Testing
+pytest==7.4.3
+pytest-cov==4.1.0
+
+# Validación de datos
+email-validator==2.1.0
+
+# Utilidades
+python-dotenv==1.0.0

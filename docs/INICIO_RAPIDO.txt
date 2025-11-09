@@ -1,0 +1,147 @@
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║       🎓 SISTEMA DE GESTIÓN EDUCATIVA - INICIO RÁPIDO       ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────┐
+│  📋 OPCIÓN 1: INICIO AUTOMÁTICO (Recomendado)                │
+└──────────────────────────────────────────────────────────────┘
+
+   1. Doble click en: iniciar.bat
+   2. Espera a que abran 2 ventanas
+   3. El navegador se abrirá automáticamente
+   4. ¡Listo para usar! 🚀
+
+
+┌──────────────────────────────────────────────────────────────┐
+│  📋 OPCIÓN 2: INICIO MANUAL                                  │
+└──────────────────────────────────────────────────────────────┘
+
+   TERMINAL 1 - Backend:
+   ─────────────────────────────────────────────────────────────
+   cd c:\6semestre\Calidad\proyecto calidad
+   python run.py
+   
+   Verás: 🌐 API disponible en: http://127.0.0.1:5000
+
+
+   TERMINAL 2 - Frontend:
+   ─────────────────────────────────────────────────────────────
+   cd c:\6semestre\Calidad\proyecto calidad\frontend
+   python servidor.py
+   
+   Verás: 🌐 Servidor Frontend en: http://localhost:8000
+
+
+   NAVEGADOR:
+   ─────────────────────────────────────────────────────────────
+   Abre: http://localhost:8000
+
+
+┌──────────────────────────────────────────────────────────────┐
+│  🔐 USUARIOS DE PRUEBA                                       │
+└──────────────────────────────────────────────────────────────┘
+
+   En la pantalla de login, usa los botones de acceso rápido:
+
+   👨‍🎓 ESTUDIANTE
+   ─────────────────────────────────────────────────────────────
+   Email:      estudiante@demo.com
+   Contraseña: Estudiante123
+   Botón:      Click en "👨‍🎓 Estudiante"
+
+
+   👨‍🏫 DOCENTE
+   ─────────────────────────────────────────────────────────────
+   Email:      docente@demo.com
+   Contraseña: Docente123
+   Botón:      Click en "👨‍🏫 Docente"
+
+
+   👔 COORDINADOR
+   ─────────────────────────────────────────────────────────────
+   Email:      coordinador@demo.com
+   Contraseña: Coordinador123
+   Botón:      Click en "👔 Coordinador"
+
+
+┌──────────────────────────────────────────────────────────────┐
+│  ✨ FUNCIONALIDADES PRINCIPALES                              │
+└──────────────────────────────────────────────────────────────┘
+
+   ✅ Login/Registro con validaciones de seguridad
+   ✅ Dashboard personalizado según tu rol
+   ✅ Widgets configurables (activar/desactivar)
+   ✅ Tema claro/oscuro con persistencia
+   ✅ Sesión automática al regresar
+
+
+┌──────────────────────────────────────────────────────────────┐
+│  🧪 PRUEBA ESTO                                              │
+└──────────────────────────────────────────────────────────────┘
+
+   1. Login como Estudiante → Ve tus widgets
+   2. Ve a "Configuración" → Desactiva un widget → Guarda
+   3. Regresa a "Mis Widgets" → ¡El widget desapareció!
+   4. Cambia el tema (botón 🌙/☀️ arriba a la derecha)
+   5. Logout y login como Docente → Widgets diferentes
+   6. Login como Coordinador → Más widgets administrativos
+
+
+┌──────────────────────────────────────────────────────────────┐
+│  🐛 PROBLEMAS COMUNES                                        │
+└──────────────────────────────────────────────────────────────┘
+
+   ❌ "Pantalla de carga infinita"
+   ──────────────────────────────────────────────────────────────
+   → Verifica que ambos servidores estén corriendo
+   → Presiona F12 en el navegador → Ve a Console → Busca errores
+   → Refresca la página (F5)
+
+
+   ❌ "No se puede conectar al servidor"
+   ──────────────────────────────────────────────────────────────
+   → Backend debe estar en: http://127.0.0.1:5000
+   → Frontend debe estar en: http://localhost:8000
+   → Verifica los logs en las terminales
+
+
+   ❌ "CORS policy error"
+   ──────────────────────────────────────────────────────────────
+   → NO abras index.html directamente (file://)
+   → SIEMPRE usa http://localhost:8000
+   → Ejecuta servidor.py en la carpeta frontend
+
+
+┌──────────────────────────────────────────────────────────────┐
+│  📚 MÁS INFORMACIÓN                                          │
+└──────────────────────────────────────────────────────────────┘
+
+   INSTRUCCIONES.md  → Instalación y configuración completa
+   GUIA_PRUEBAS.md   → Casos de prueba detallados
+   README.md         → Documentación técnica del proyecto
+
+
+┌──────────────────────────────────────────────────────────────┐
+│  🎯 ESTADO DEL PROYECTO                                      │
+└──────────────────────────────────────────────────────────────┘
+
+   Sprint 1: ████████████████████ 100% COMPLETADO
+   
+   ✅ O1H1: Sistema de Autenticación
+      - Registro con validaciones
+      - Login con JWT
+      - Gestión de sesiones
+   
+   ✅ O1H2: Panel Personalizado
+      - Widgets por rol
+      - Configuración personalizable
+      - Temas y preferencias
+
+
+╔══════════════════════════════════════════════════════════════╗
+║                                                              ║
+║                  ¡LISTO PARA DEMOSTRAR! 🚀                  ║
+║                                                              ║
+╚══════════════════════════════════════════════════════════════╝

@@ -1,0 +1,135 @@
+# ==================================================
+# PROYECTO CALIDAD - SISTEMA DE GESTIÓN EDUCATIVA
+# ==================================================
+
+# ============ Python ============
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Entornos virtuales
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Distribución / empaquetado
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ============ Base de Datos ============
+# IMPORTANTE: Ignorar la base de datos para que cada usuario cree la suya
+database/plataforma_educativa.db
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Excepciones: Mantener los scripts de inicialización
+!database/init_db.py
+!database/crear_usuarios_demo.py
+
+# ============ Variables de Entorno ============
+# Archivo con configuraciones sensibles (tokens, secrets)
+.env
+
+# Mantener el ejemplo para que otros sepan qué configurar
+!.env.example
+
+# ============ IDEs y Editores ============
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+*.iws
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# ============ Testing ============
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# ============ Sistema Operativo ============
+# MacOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+
+# ============ Logs ============
+*.log
+logs/
+*.log.*
+
+# ============ Archivos temporales ============
+*.tmp
+*.temp
+*.bak
+*.swp
+*.cache
+
+# ============ Node (si se usa para frontend tools) ============
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# ============ Archivos de prueba temporales ============
+test_*.py
+prueba_*.py
+temp_*.py
+sandbox/
+
+# ============ Documentos compilados ============
+*.pdf
+*.docx
+*.pptx
+# Excepto documentación oficial
+!documentos/**/*.pdf
+!documentos/**/*.docx
+
+# ============ Configuraciones locales ============
+config_local.py
+local_settings.py
