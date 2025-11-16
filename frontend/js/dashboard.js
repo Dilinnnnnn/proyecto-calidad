@@ -9,12 +9,19 @@ let herramientasData = null;
  * Cargar dashboard completo
  */
 async function loadDashboard() {
+    console.log('📊 Cargando dashboard...');
+    console.log('Token presente:', !!localStorage.getItem('token'));
+    
     try {
         // Obtener datos del panel
         const panelResponse = await api.obtenerPanel();
         
+        console.log('Respuesta del panel:', panelResponse);
+        
         if (panelResponse.exito) {
             panelData = panelResponse.panel;
+            
+            console.log('✅ Panel cargado:', panelData);
             
             // Actualizar UI con datos del usuario
             updateUserInfo(panelData.usuario);
@@ -27,9 +34,13 @@ async function loadDashboard() {
             
             // Aplicar tema guardado
             applyTheme(panelData.tema);
+        } else {
+            console.error('❌ Error en respuesta del panel:', panelResponse);
+            alert('Error al cargar el dashboard: ' + (panelResponse.mensaje || 'Error desconocido'));
+            logout();
         }
     } catch (error) {
-        console.error('Error al cargar dashboard:', error);
+        console.error('❌ Error al cargar dashboard:', error);
         alert('Error al cargar el dashboard. Por favor, inicia sesión nuevamente.');
         logout();
     }
@@ -62,15 +73,20 @@ function getRoleName(rol) {
  */
 function loadNavigation() {
     const navMenu = document.getElementById('nav-menu');
+    const rol = panelData.usuario.rol.nombre;
     
-    const menuItems = [
-        { id: 'inicio', icon: '🏠', text: 'Inicio', section: 'inicio' },
-        { id: 'widgets', icon: '📊', text: 'Mis Widgets', section: 'widgets' },
-        { id: 'config', icon: '⚙️', text: 'Configuración', section: 'config' }
+    // Menú simple - solo navegación básica
+    let menuItems = [
+        { id: 'inicio', icon: '🏠', text: 'Panel', section: 'widgets' }
     ];
     
-    navMenu.innerHTML = menuItems.map(item => `
-        <div class="nav-item ${item.id === 'widgets' ? 'active' : ''}" onclick="showSection('${item.section}')">
+    // Agregar opción de configuración
+    menuItems.push(
+        { id: 'config', icon: '⚙️', text: 'Configuración', section: 'config' }
+    );
+    
+    navMenu.innerHTML = menuItems.map((item, index) => `
+        <div class="nav-item ${index === 0 ? 'active' : ''}" onclick="showSection('${item.section}')">
             <span>${item.icon}</span>
             <span>${item.text}</span>
         </div>
@@ -81,28 +97,29 @@ function loadNavigation() {
  * Mostrar sección del dashboard
  */
 function showSection(section) {
-    // Actualizar nav activo
-    document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-    
-    // Encontrar el item clickeado y marcarlo como activo
-    const navItems = document.querySelectorAll('.nav-item');
-    navItems.forEach(item => {
-        if (item.textContent.includes(getTextBySection(section))) {
-            item.classList.add('active');
-        }
-    });
+    // Actualizar nav activo - buscar por el elemento clickeado
+    const event = window.event;
+    if (event && event.target) {
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+        const navItem = event.target.closest('.nav-item');
+        if (navItem) navItem.classList.add('active');
+    }
     
     // Mostrar sección correspondiente
     const widgetsContainer = document.getElementById('widgets-container');
     const settingsPanel = document.getElementById('settings-panel');
     
-    if (section === 'widgets' || section === 'inicio') {
+    if (section === 'widgets') {
         widgetsContainer.style.display = 'grid';
         settingsPanel.style.display = 'none';
     } else if (section === 'config') {
         widgetsContainer.style.display = 'none';
         settingsPanel.style.display = 'block';
         loadWidgetsConfig();
+    } else {
+        // Para otras secciones, mantener widgets visibles por ahora
+        widgetsContainer.style.display = 'grid';
+        settingsPanel.style.display = 'none';
     }
 }
 
@@ -149,6 +166,137 @@ function loadWidgets(widgetsActivos) {
             ${getWidgetContent(widget.id)}
         </div>
     `).join('');
+    
+    // Cargar contenido dinámico de widgets después de renderizar
+    widgets.forEach(widget => {
+        cargarContenidoWidget(widget.id);
+    });
+}
+
+/**
+ * Cargar contenido dinámico de un widget
+ */
+async function cargarContenidoWidget(widgetId) {
+    console.log('🔄 Cargando widget:', widgetId);
+    try {
+        // Widgets de coordinador que necesitan cargar cursos
+        if (widgetId === 'editar_cursos') {
+            console.log('📚 Cargando cursos para editar...');
+            await cargarCursosParaEditar();
+        } else if (widgetId === 'asignar_docentes') {
+            console.log('👨‍🏫 Cargando cursos para asignar docentes...');
+            await cargarCursosParaAsignarDocentes();
+        } else if (widgetId === 'gestionar_matriculas') {
+            console.log('👥 Cargando cursos para matrículas...');
+            await cargarCursosParaMatriculas();
+        } else if (widgetId === 'cursos_gestion') {
+            console.log('🏫 Cargando gestión de cursos...');
+            await cargarCursos();
+        }
+        // Widgets de docente que necesitan cargar cursos
+        else if (widgetId === 'mis_cursos_docente') {
+            console.log('🎓 Cargando cursos del docente...');
+            await cargarCursosDocente();
+        }
+        console.log('✅ Widget cargado:', widgetId);
+    } catch (error) {
+        console.error(`❌ Error cargando widget ${widgetId}:`, error);
+    }
+}
+
+/**
+ * Cargar cursos para editar (coordinador)
+ */
+async function cargarCursosParaEditar() {
+    const container = document.getElementById('lista-cursos-editar');
+    if (!container) return;
+    
+    try {
+        const response = await api.listarCursos();
+        if (response.exito && response.cursos) {
+            container.innerHTML = response.cursos.map(curso => `
+                <div class="curso-item">
+                    <strong>${curso.nombre}</strong> (${curso.codigo})
+                    <button onclick="verDetalleCurso(${curso.id})" class="btn btn-sm">👁️ Ver</button>
+                </div>
+            `).join('') || '<p class="info-message">No hay cursos disponibles</p>';
+        }
+    } catch (error) {
+        container.innerHTML = '<p class="error-message">Error al cargar cursos</p>';
+    }
+}
+
+/**
+ * Cargar cursos para asignar docentes (coordinador)
+ */
+async function cargarCursosParaAsignarDocentes() {
+    const container = document.getElementById('lista-cursos-docentes');
+    if (!container) return;
+    
+    try {
+        const response = await api.listarCursos();
+        if (response.exito && response.cursos) {
+            container.innerHTML = response.cursos.map(curso => `
+                <div class="curso-item">
+                    <strong>${curso.nombre}</strong>
+                    <button onclick="asignarDocenteModal(${curso.id})" class="btn btn-sm">👨‍🏫 Asignar</button>
+                </div>
+            `).join('') || '<p class="info-message">No hay cursos disponibles</p>';
+        }
+    } catch (error) {
+        container.innerHTML = '<p class="error-message">Error al cargar cursos</p>';
+    }
+}
+
+/**
+ * Cargar cursos para matricular estudiantes (coordinador)
+ */
+async function cargarCursosParaMatriculas() {
+    const container = document.getElementById('lista-cursos-matriculas');
+    if (!container) return;
+    
+    try {
+        const response = await api.listarCursos();
+        if (response.exito && response.cursos) {
+            container.innerHTML = response.cursos.map(curso => `
+                <div class="curso-item">
+                    <strong>${curso.nombre}</strong>
+                    <button onclick="gestionarMatriculas(${curso.id})" class="btn btn-sm">👥 Gestionar</button>
+                </div>
+            `).join('') || '<p class="info-message">No hay cursos disponibles</p>';
+        }
+    } catch (error) {
+        container.innerHTML = '<p class="error-message">Error al cargar cursos</p>';
+    }
+}
+
+/**
+ * Cargar cursos del docente
+ */
+async function cargarCursosDocente() {
+    const container = document.getElementById('cursos-docente');
+    if (!container) return;
+    
+    try {
+        const response = await api.obtenerCursosDocente();
+        if (response.exito && response.cursos) {
+            container.innerHTML = `
+                <p class="widget-hint">Selecciona un curso para gestionar</p>
+                ${response.cursos.map(curso => `
+                    <div class="curso-item-docente">
+                        <strong>${curso.nombre}</strong> (${curso.codigo})
+                        <div class="curso-actions">
+                            <button onclick="mostrarGestionMateriales(${curso.id})" class="btn btn-sm">📚 Materiales</button>
+                            <button onclick="mostrarGestionAsistencia(${curso.id})" class="btn btn-sm">📋 Asistencia</button>
+                            <button onclick="mostrarGestionCalificaciones(${curso.id})" class="btn btn-sm">📊 Calificaciones</button>
+                        </div>
+                    </div>
+                `).join('')}
+            ` || '<p class="info-message">No tienes cursos asignados</p>';
+        }
+    } catch (error) {
+        container.innerHTML = '<p class="error-message">Error al cargar cursos</p>';
+    }
 }
 
 /**
@@ -179,13 +327,114 @@ function getWidgetIcon(widgetId) {
  * Obtener contenido específico para cada widget (simulado)
  */
 function getWidgetContent(widgetId) {
+    // ============ WIDGETS COORDINADOR (Sprint 2 - O1H3) ============
+    if (widgetId === 'crear_curso') {
+        return `
+            <div class="widget-content">
+                <p class="widget-hint">Crear y configurar nuevos cursos</p>
+                <button onclick="mostrarFormularioCurso()" class="btn btn-primary btn-block">
+                    ➕ Crear Nuevo Curso
+                </button>
+            </div>
+        `;
+    }
+    
+    if (widgetId === 'editar_cursos') {
+        return `
+            <div class="widget-content">
+                <div id="lista-cursos-editar">
+                    <p class="loading">Cargando cursos...</p>
+                </div>
+            </div>
+        `;
+    }
+    
+    if (widgetId === 'asignar_docentes') {
+        return `
+            <div class="widget-content">
+                <div id="lista-cursos-docentes">
+                    <p class="loading">Cargando cursos...</p>
+                </div>
+            </div>
+        `;
+    }
+    
+    if (widgetId === 'gestionar_matriculas') {
+        return `
+            <div class="widget-content">
+                <div id="lista-cursos-matriculas">
+                    <p class="loading">Cargando cursos...</p>
+                </div>
+            </div>
+        `;
+    }
+    
+    if (widgetId === 'cursos_gestion') {
+        return `
+            <div class="widget-content">
+                <div id="lista-cursos">
+                    <p class="loading">Cargando cursos...</p>
+                </div>
+            </div>
+        `;
+    }
+    
+    // ============ WIDGETS DOCENTE (Sprint 2 - O1H4) ============
+    if (widgetId === 'mis_cursos_docente') {
+        return `
+            <div class="widget-content">
+                <div id="cursos-docente">
+                    <p class="loading">Cargando cursos...</p>
+                </div>
+            </div>
+        `;
+    }
+    
+    if (widgetId === 'subir_materiales' || widgetId === 'materiales') {
+        return `
+            <div class="widget-content">
+                <div id="lista-materiales">
+                    <p class="info-message">Selecciona un curso en "Cursos que Imparto"</p>
+                </div>
+            </div>
+        `;
+    }
+    
+    if (widgetId === 'registro_asistencia' || widgetId === 'asistencia') {
+        return `
+            <div class="widget-content">
+                <div id="lista-asistencias">
+                    <p class="info-message">Selecciona un curso en "Cursos que Imparto"</p>
+                </div>
+            </div>
+        `;
+    }
+    
+    if (widgetId === 'registro_calificaciones' || widgetId === 'crear_evaluaciones' || widgetId === 'calificar') {
+        return `
+            <div class="widget-content">
+                <div id="lista-calificaciones">
+                    <p class="info-message">Selecciona un curso en "Cursos que Imparto"</p>
+                </div>
+            </div>
+        `;
+    }
+    
+    // ============ WIDGETS GENERALES (Sprint 1) ============
     const contents = {
         'mis_cursos': '<div class="widget-stats"><strong>3</strong> cursos activos</div>',
         'calificaciones': '<div class="widget-stats">Promedio: <strong>8.5</strong></div>',
         'tareas_pendientes': '<div class="widget-stats"><strong>5</strong> tareas pendientes</div>',
-        'mis_cursos_docente': '<div class="widget-stats"><strong>2</strong> cursos</div>',
-        'calificar': '<div class="widget-stats"><strong>12</strong> trabajos por calificar</div>',
-        'reportes': '<div class="widget-stats"><strong>3</strong> reportes disponibles</div>'
+        'reportes': '<div class="widget-stats"><strong>3</strong> reportes disponibles</div>',
+        'estudiantes': '<div class="widget-stats"><strong>150</strong> estudiantes activos</div>',
+        'docentes': '<div class="widget-stats"><strong>12</strong> docentes activos</div>',
+        'estadisticas_generales': '<div class="widget-stats">Estadísticas del sistema</div>',
+        'calendario': '<div class="widget-stats">Calendario académico</div>',
+        'notificaciones': '<div class="widget-stats">Sin notificaciones nuevas</div>',
+        'asistencia_personal': '<div class="widget-stats">Asistencia: <strong>95%</strong></div>',
+        'materiales_curso': '<div class="widget-stats"><strong>12</strong> materiales disponibles</div>',
+        'estadisticas_curso': '<div class="widget-stats">Rendimiento del curso</div>',
+        'reporte_asistencia': '<div class="widget-stats">Reportes de asistencia</div>'
     };
     return contents[widgetId] || '<div class="widget-stats">Contenido próximamente</div>';
 }

@@ -1,6 +1,6 @@
 """
 Modelos de datos para el sistema educativo
-Historias de Usuario O1H1 y O1H2
+Historias de Usuario O1H1, O1H2, O1H3 y O1H4
 ISO 25010 - Calidad de Software
 """
 
@@ -8,6 +8,10 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Optional
 import json
+
+# Importar nuevos modelos Sprint 2
+from src.models.curso import Curso, Matricula
+from src.models.material import Material, Asistencia, Calificacion, Evaluacion
 
 
 @dataclass

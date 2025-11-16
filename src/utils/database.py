@@ -22,7 +22,7 @@ class DatabaseConnection:
         if db_path is None:
             # Ruta por defecto
             base_dir = Path(__file__).parent.parent.parent
-            self.db_path = base_dir / "database" / "plataforma_educativa.db"
+            self.db_path = base_dir / "database" / "sistema_educativo.db"
         else:
             self.db_path = Path(db_path)
     
@@ -127,3 +127,22 @@ class DatabaseConnection:
 
 # Instancia global de la conexión
 db = DatabaseConnection()
+
+
+def get_db_connection():
+    """
+    Función helper para obtener una conexión a la base de datos
+    Usada por los repositorios del Sprint 2
+    
+    Returns:
+        Conexión SQLite con row_factory configurado
+    """
+    import sqlite3
+    from pathlib import Path
+    
+    base_dir = Path(__file__).parent.parent.parent
+    db_path = base_dir / "database" / "sistema_educativo.db"
+    
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = sqlite3.Row
+    return conn

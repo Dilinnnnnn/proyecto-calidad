@@ -13,25 +13,34 @@ from src.repositories.sesion_repository import ConfiguracionPanelRepository
 class PanelService:
     """Servicio para gestión del panel personalizado"""
     
-    # Widgets disponibles según el rol
+    # Widgets disponibles según el rol (Sprint 1 + Sprint 2)
     WIDGETS_POR_ROL = {
         'estudiante': [
             {'id': 'mis_cursos', 'nombre': 'Mis Cursos', 'descripcion': 'Cursos en los que estoy inscrito'},
             {'id': 'calificaciones', 'nombre': 'Calificaciones', 'descripcion': 'Mis calificaciones y progreso'},
             {'id': 'tareas_pendientes', 'nombre': 'Tareas Pendientes', 'descripcion': 'Tareas y actividades por entregar'},
+            {'id': 'asistencia_personal', 'nombre': 'Mi Asistencia', 'descripcion': 'Porcentaje de asistencia por curso'},
+            {'id': 'materiales_curso', 'nombre': 'Materiales', 'descripcion': 'Materiales disponibles de mis cursos'},
             {'id': 'calendario', 'nombre': 'Calendario', 'descripcion': 'Calendario de actividades'},
             {'id': 'notificaciones', 'nombre': 'Notificaciones', 'descripcion': 'Notificaciones del sistema'},
         ],
         'docente': [
-            {'id': 'mis_cursos_docente', 'nombre': 'Cursos que Imparto', 'descripcion': 'Cursos que estoy enseñando'},
+            {'id': 'mis_cursos_docente', 'nombre': 'Cursos que Imparto', 'descripcion': 'Cursos que estoy enseñando (O1H4)'},
+            {'id': 'registro_asistencia', 'nombre': 'Registro de Asistencia', 'descripcion': 'Registrar asistencia de estudiantes (O1H4)'},
+            {'id': 'subir_materiales', 'nombre': 'Subir Materiales', 'descripcion': 'Subir y gestionar materiales educativos (O1H4)'},
+            {'id': 'registro_calificaciones', 'nombre': 'Registrar Calificaciones', 'descripcion': 'Registrar notas de evaluaciones (O1H4)'},
+            {'id': 'crear_evaluaciones', 'nombre': 'Crear Evaluaciones', 'descripcion': 'Crear evaluaciones en línea (O1H4)'},
             {'id': 'calificar', 'nombre': 'Por Calificar', 'descripcion': 'Tareas y exámenes pendientes de calificación'},
-            {'id': 'asistencia', 'nombre': 'Asistencia', 'descripcion': 'Registro de asistencia de estudiantes'},
-            {'id': 'materiales', 'nombre': 'Materiales', 'descripcion': 'Subir y gestionar materiales educativos'},
-            {'id': 'estadisticas', 'nombre': 'Estadísticas', 'descripcion': 'Rendimiento de los estudiantes'},
+            {'id': 'estadisticas_curso', 'nombre': 'Estadísticas', 'descripcion': 'Rendimiento de los estudiantes por curso'},
+            {'id': 'reporte_asistencia', 'nombre': 'Reporte de Asistencia', 'descripcion': 'Porcentaje de asistencia por estudiante'},
             {'id': 'calendario', 'nombre': 'Calendario', 'descripcion': 'Calendario de clases'},
         ],
         'coordinador': [
-            {'id': 'cursos_gestion', 'nombre': 'Gestión de Cursos', 'descripcion': 'Crear y organizar cursos'},
+            {'id': 'crear_curso', 'nombre': 'Crear Curso', 'descripcion': 'Crear y configurar nuevos cursos (O1H3)'},
+            {'id': 'editar_cursos', 'nombre': 'Editar Cursos', 'descripcion': 'Modificar cursos existentes (O1H3)'},
+            {'id': 'asignar_docentes', 'nombre': 'Asignar Docentes', 'descripcion': 'Asignar docentes a cursos (O1H3)'},
+            {'id': 'gestionar_matriculas', 'nombre': 'Gestionar Matrículas', 'descripcion': 'Matricular estudiantes en cursos (O1H3)'},
+            {'id': 'cursos_gestion', 'nombre': 'Mis Cursos', 'descripcion': 'Cursos que coordino'},
             {'id': 'reportes', 'nombre': 'Reportes', 'descripcion': 'Reportes de asistencia y rendimiento'},
             {'id': 'estudiantes', 'nombre': 'Estudiantes', 'descripcion': 'Gestión de estudiantes'},
             {'id': 'docentes', 'nombre': 'Docentes', 'descripcion': 'Gestión de docentes'},
@@ -262,8 +271,8 @@ class PanelService:
         # Widgets por defecto según el rol
         widgets_default = {
             'estudiante': ['mis_cursos', 'tareas_pendientes', 'notificaciones'],
-            'docente': ['mis_cursos_docente', 'calificar', 'estadisticas'],
-            'coordinador': ['reportes', 'estadisticas_generales', 'calendario']
+            'docente': ['mis_cursos_docente', 'subir_materiales', 'registro_asistencia', 'registro_calificaciones'],
+            'coordinador': ['crear_curso', 'editar_cursos', 'asignar_docentes', 'gestionar_matriculas']
         }
         
         widgets_activos = widgets_default.get(usuario.rol.nombre, [])

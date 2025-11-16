@@ -9,9 +9,15 @@ from flask_cors import CORS
 import os
 from pathlib import Path
 
-# Importar controladores
+# Importar controladores Sprint 1
 from src.controllers.auth_controller import auth_bp
 from src.controllers.panel_controller import panel_bp
+
+# Importar controladores Sprint 2
+from src.controllers.curso_controller import curso_bp
+from src.controllers.material_controller import material_bp
+from src.controllers.asistencia_controller import asistencia_bp
+from src.controllers.calificacion_controller import calificacion_bp, evaluacion_bp
 
 
 def crear_app():
@@ -30,22 +36,39 @@ def crear_app():
     app.config['JSON_AS_ASCII'] = False  # Para soportar caracteres especiales
     
     # Habilitar CORS para desarrollo
-    CORS(app)
+    CORS(app, resources={
+        r"/api/*": {
+            "origins": ["http://localhost:8000", "http://127.0.0.1:8000"],
+            "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+            "allow_headers": ["Content-Type", "Authorization"],
+            "supports_credentials": True
+        }
+    })
     
-    # Registrar blueprints (controladores)
+    # Registrar blueprints Sprint 1
     app.register_blueprint(auth_bp)
     app.register_blueprint(panel_bp)
+    
+    # Registrar blueprints Sprint 2
+    app.register_blueprint(curso_bp)
+    app.register_blueprint(material_bp)
+    app.register_blueprint(asistencia_bp)
+    app.register_blueprint(calificacion_bp)
+    app.register_blueprint(evaluacion_bp)
     
     # Ruta raíz - información de la API
     @app.route('/')
     def index():
         return jsonify({
             'nombre': 'Sistema de Gestión Educativa',
-            'version': '1.0.0',
+            'version': '2.0.0',
             'descripcion': 'API para gestión de plataforma educativa',
+            'sprint_actual': 'Sprint 2',
             'historias_usuario': [
                 'O1H1: Sistema de registro e inicio de sesión',
-                'O1H2: Panel personalizado según rol'
+                'O1H2: Panel personalizado según rol',
+                'O1H3: Coordinador - Gestión de cursos',
+                'O1H4: Docente - Materiales, asistencia y calificaciones'
             ],
             'endpoints': {
                 'autenticacion': {
@@ -60,6 +83,44 @@ def crear_app():
                     'PUT /api/panel/tema': 'Cambiar tema (light/dark)',
                     'PUT /api/panel/preferencias': 'Actualizar preferencias',
                     'GET /api/panel/herramientas': 'Obtener herramientas disponibles'
+                },
+                'cursos': {
+                    'POST /api/cursos/': 'Crear curso (coordinador)',
+                    'GET /api/cursos/mis-cursos': 'Obtener cursos según rol',
+                    'GET /api/cursos/<id>': 'Obtener curso específico',
+                    'PUT /api/cursos/<id>': 'Actualizar curso',
+                    'PUT /api/cursos/<id>/docente': 'Asignar docente',
+                    'POST /api/cursos/<id>/matricular': 'Matricular estudiante',
+                    'GET /api/cursos/<id>/estudiantes': 'Lista de estudiantes',
+                    'DELETE /api/cursos/<id>': 'Eliminar curso'
+                },
+                'materiales': {
+                    'POST /api/materiales/': 'Subir material (docente)',
+                    'GET /api/materiales/curso/<id>': 'Materiales del curso',
+                    'PUT /api/materiales/<id>': 'Actualizar material',
+                    'PUT /api/materiales/<id>/visibilidad': 'Cambiar visibilidad',
+                    'DELETE /api/materiales/<id>': 'Eliminar material',
+                    'GET /api/materiales/curso/<id>/estadisticas': 'Estadísticas'
+                },
+                'asistencia': {
+                    'POST /api/asistencia/': 'Registrar asistencia',
+                    'POST /api/asistencia/multiple': 'Registrar múltiples',
+                    'GET /api/asistencia/curso/<id>/fecha/<fecha>': 'Asistencia de clase',
+                    'GET /api/asistencia/curso/<id>/reporte': 'Reporte general',
+                    'GET /api/asistencia/estudiante/<id>/curso/<id>': 'Reporte estudiante',
+                    'PUT /api/asistencia/<id>': 'Actualizar registro'
+                },
+                'evaluaciones': {
+                    'POST /api/evaluaciones/': 'Crear evaluación (docente)',
+                    'GET /api/evaluaciones/curso/<id>': 'Evaluaciones del curso',
+                    'PUT /api/evaluaciones/<id>': 'Actualizar evaluación',
+                    'DELETE /api/evaluaciones/<id>': 'Eliminar evaluación'
+                },
+                'calificaciones': {
+                    'POST /api/calificaciones/': 'Registrar calificación',
+                    'PUT /api/calificaciones/<id>': 'Actualizar calificación',
+                    'GET /api/calificaciones/estudiante/<id>/curso/<id>': 'Calificaciones estudiante',
+                    'GET /api/calificaciones/curso/<id>/reporte': 'Reporte general'
                 }
             },
             'roles_disponibles': [

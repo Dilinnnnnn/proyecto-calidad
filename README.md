@@ -1,15 +1,31 @@
 # 📚 Sistema de Gestión Educativa
 
-**Proyecto de Calidad de Software - ISO 25010**
+**Proyecto de Calidad de Software - ISO 25010**  
+**Versión:** 2.0.0  
+**Sprint Actual:** 2 ✅
 
 ## 🎯 Descripción
 
 Plataforma integral de gestión educativa que permite administrar cursos, mejorar la experiencia de estudiantes y docentes, y optimizar la administración de procesos educativos.
 
-### ✅ Historias de Usuario Implementadas (Sprint 1)
+### ✅ Historias de Usuario Implementadas
 
+#### Sprint 1 (Completado ✅)
 - **O1H1**: Sistema de registro e inicio de sesión con credenciales
 - **O1H2**: Panel personalizado según rol del usuario
+
+#### Sprint 2 (Completado ✅)
+- **O1H3 (70 pts)**: Gestión de Cursos por Coordinador
+  - Crear, editar y eliminar cursos
+  - Asignar docentes a cursos
+  - Matricular estudiantes
+  - Ver información detallada de cursos
+
+- **O1H4 (80 pts)**: Gestión Académica por Docente
+  - **Materiales:** Subir, gestionar y controlar visibilidad
+  - **Asistencia:** Registrar y editar asistencia (Presente, Ausente, Tardanza, Justificado)
+  - **Calificaciones:** Registrar calificaciones con pesos ponderados
+  - **Evaluaciones:** Crear evaluaciones online (Examen, Quiz, Taller, Proyecto, etc.)
 
 ---
 
@@ -20,12 +36,12 @@ Plataforma integral de gestión educativa que permite administrar cursos, mejora
 ```bash
 # 1. Clonar el repositorio
 git clone <URL_DEL_REPOSITORIO>
-cd proyecto-calidad
+cd "proyecto calidad"
 
 # 2. Instalar dependencias
 pip install -r requirements.txt
 
-# 3. Configurar variables de entorno
+# 3. Configurar variables de entorno (opcional)
 copy .env.example .env
 
 # 4. Inicializar base de datos
@@ -42,12 +58,11 @@ python run.py
 
 # Terminal 2 - Frontend:
 cd frontend
-python servidor.py
+python -m http.server 8000
 
 # 6. Abrir en navegador
 # http://localhost:8000
 ```
-
 ### Para Contribuidores (Ya tienen el proyecto)
 
 ```bash

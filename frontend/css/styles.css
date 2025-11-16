@@ -1,12 +1,12 @@
 /* Variables CSS */
 :root {
-    --primary-color: #4F46E5;
+    --primary-color: #4246E5;
     --primary-dark: #4338CA;
     --secondary-color: #10B981;
     --danger-color: #EF4444;
     --warning-color: #F59E0B;
     --bg-color: #F9FAFB;
-    --card-bg: #FFFFFF;
+    --card-bg: #ffffff;
     --text-primary: #111827;
     --text-secondary: #6B7280;
     --border-color: #E5E7EB;
@@ -62,7 +62,7 @@ body {
 /* Auth Page */
 #login-page {
     min-height: 100vh;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #000000 0%, #3d3737 100%);
 }
 
 #login-page.active {
@@ -513,6 +513,529 @@ body {
     to { transform: rotate(360deg); }
 }
 
+/* ========== SPRINT 2: ESTILOS ADICIONALES ========== */
+
+/* Modals */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-content.modal-large {
+    max-width: 800px;
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+}
+
+.btn-close {
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+
+.btn-close:hover {
+    background: var(--bg-color);
+    color: var(--danger-color);
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Form enhancements */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.btn-block {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.info-group {
+    background: var(--bg-color);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.info-group p {
+    margin: 5px 0;
+}
+
+/* Cursos Grid */
+.cursos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.curso-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s;
+}
+
+.curso-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.curso-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.curso-header h3 {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+}
+
+.curso-body p {
+    margin: 8px 0;
+    color: var(--text-secondary);
+}
+
+.curso-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+/* Materiales */
+.materiales-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.material-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    transition: all 0.3s;
+}
+
+.material-item:hover {
+    box-shadow: var(--shadow);
+}
+
+.material-item.material-oculto {
+    opacity: 0.6;
+    border-style: dashed;
+}
+
+.material-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.material-info {
+    flex: 1;
+}
+
+.material-info h4 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    color: var(--text-primary);
+}
+
+.material-descripcion {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin: 5px 0;
+}
+
+.material-meta {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.material-meta span {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.material-fecha {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.material-visibilidad {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.material-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Asistencia */
+.asistencias-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.asistencia-fecha-grupo {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.asistencia-fecha-grupo h3 {
+    margin-bottom: 15px;
+    color: var(--text-primary);
+}
+
+.asistencia-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.asistencia-table th,
+.asistencia-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.asistencia-table th {
+    background: var(--bg-color);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.asistencia-resumen {
+    margin-top: 15px;
+    padding: 12px;
+    background: var(--bg-color);
+    border-radius: 8px;
+    font-size: 0.9rem;
+}
+
+/* Calificaciones */
+.calificaciones-container {
+    overflow-x: auto;
+}
+
+.calificaciones-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.calificaciones-table th,
+.calificaciones-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.calificaciones-table th {
+    background: var(--bg-color);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.estudiante-header {
+    background: var(--bg-color);
+    font-weight: bold;
+}
+
+.estudiante-header td {
+    padding: 15px 12px;
+}
+
+.nota {
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.nota-excelente {
+    background: #D1FAE5;
+    color: #065F46;
+}
+
+.nota-buena {
+    background: #DBEAFE;
+    color: #1E40AF;
+}
+
+.nota-aprobada {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.nota-reprobada {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+/* Evaluaciones */
+.evaluaciones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.evaluacion-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s;
+}
+
+.evaluacion-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.evaluacion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.evaluacion-header h3 {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+}
+
+.evaluacion-body {
+    margin-bottom: 15px;
+}
+
+.evaluacion-descripcion {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin: 10px 0;
+}
+
+.evaluacion-meta {
+    margin-top: 10px;
+}
+
+.evaluacion-meta p {
+    margin: 5px 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.evaluacion-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Tables */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.data-table th {
+    background: var(--bg-color);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.data-table tr:hover {
+    background: var(--bg-color);
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-secondary);
+}
+
+.empty-state p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+/* Alert messages */
+.alert {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    z-index: 2000;
+    max-width: 400px;
+    animation: slideIn 0.3s ease-out;
+}
+
+.alert-success {
+    background: #D1FAE5;
+    color: #065F46;
+    border: 1px solid #10B981;
+}
+
+.alert-danger {
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #EF4444;
+}
+
+.alert-info {
+    background: #DBEAFE;
+    color: #1E40AF;
+    border: 1px solid #3B82F6;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Detalle grid */
+.detalle-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.detalle-item {
+    padding: 10px;
+    background: var(--bg-color);
+    border-radius: 6px;
+}
+
+.detalle-item strong {
+    color: var(--text-primary);
+}
+
+.detalle-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Widget content enhancements */
+.widget-content {
+    padding: 10px 0;
+}
+
+/* Progress bar */
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: var(--bg-color);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    transition: width 0.3s ease;
+}
+
+/* Reporte header */
+.reporte-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.reporte-header h3 {
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
 /* Responsive */
 @media (max-width: 768px) {
     .dashboard-container {
@@ -531,4 +1054,122 @@ body {
         margin: 20px;
         padding: 25px;
     }
+    
+    .cursos-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .evaluaciones-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .detalle-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal-content {
+        max-width: 95%;
+    }
+    
+    .material-item {
+        flex-direction: column;
+    }
+    
+    .curso-actions,
+    .material-actions {
+        flex-direction: column;
+    }
 }
+
+/* ========== ESTILOS PARA WIDGETS DE CURSOS ========== */
+
+/* Botón pequeño */
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    border-radius: 4px;
+}
+
+/* Items de curso */
+.curso-item,
+.curso-item-docente {
+    padding: 15px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.curso-item:hover,
+.curso-item-docente:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.curso-item strong,
+.curso-item-docente strong {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+    font-size: 1.05rem;
+}
+
+.curso-item button,
+.curso-item-docente button {
+    margin-right: 8px;
+    margin-top: 8px;
+}
+
+.curso-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+/* Mensajes informativos */
+.info-message {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-secondary);
+    font-style: italic;
+}
+
+.error-message {
+    text-align: center;
+    padding: 20px;
+    color: var(--danger-color);
+}
+
+.loading {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-secondary);
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.widget-hint {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: var(--bg-color);
+    border-radius: 6px;
+    border-left: 3px solid var(--primary-color);
+}
+
+/* Full width widget */
+.widget.full-width {
+    grid-column: 1 / -1;
+}
+

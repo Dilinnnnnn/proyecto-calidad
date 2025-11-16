@@ -2,7 +2,7 @@
  * API Client para comunicación con el backend
  */
 
-const API_BASE_URL = 'http://127.0.0.1:5000/api';
+const API_BASE_URL = 'http://localhost:5000/api';
 
 class APIClient {
     constructor(baseURL = null) {
@@ -21,8 +21,10 @@ class APIClient {
             ...options.headers
         };
 
-        if (this.token) {
-            headers['Authorization'] = `Bearer ${this.token}`;
+        // Siempre obtener el token más reciente del localStorage
+        const currentToken = localStorage.getItem('token') || this.token;
+        if (currentToken) {
+            headers['Authorization'] = `Bearer ${currentToken}`;
         }
 
         try {
@@ -140,6 +142,235 @@ class APIClient {
      */
     async obtenerHerramientas() {
         return this.request('/panel/herramientas');
+    }
+
+    // ============== SPRINT 2: CURSOS (O1H3) ==============
+    
+    /**
+     * Crear nuevo curso
+     */
+    async crearCurso(cursoData) {
+        return this.request('/cursos/', {
+            method: 'POST',
+            body: JSON.stringify(cursoData)
+        });
+    }
+
+    /**
+     * Obtener curso por ID
+     */
+    async obtenerCurso(cursoId) {
+        return this.request(`/cursos/${cursoId}`);
+    }
+
+    /**
+     * Actualizar curso
+     */
+    async actualizarCurso(cursoId, cursoData) {
+        return this.request(`/cursos/${cursoId}`, {
+            method: 'PUT',
+            body: JSON.stringify(cursoData)
+        });
+    }
+
+    /**
+     * Eliminar curso
+     */
+    async eliminarCurso(cursoId) {
+        return this.request(`/cursos/${cursoId}`, {
+            method: 'DELETE'
+        });
+    }
+
+    /**
+     * Listar todos los cursos
+     */
+    async listarCursos() {
+        return this.request('/cursos/');
+    }
+
+    /**
+     * Obtener cursos del docente autenticado
+     */
+    async obtenerCursosDocente() {
+        return this.request('/cursos/mis-cursos');
+    }
+
+    /**
+     * Asignar docente a curso
+     */
+    async asignarDocente(cursoId, docenteId) {
+        return this.request(`/cursos/${cursoId}/asignar-docente`, {
+            method: 'POST',
+            body: JSON.stringify({ docente_id: docenteId })
+        });
+    }
+
+    /**
+     * Matricular estudiante en curso
+     */
+    async matricularEstudiante(cursoId, estudianteId) {
+        return this.request(`/cursos/${cursoId}/matricular`, {
+            method: 'POST',
+            body: JSON.stringify({ estudiante_id: estudianteId })
+        });
+    }
+
+    /**
+     * Listar estudiantes matriculados en un curso
+     */
+    async listarEstudiantesCurso(cursoId) {
+        return this.request(`/cursos/${cursoId}/estudiantes`);
+    }
+
+    // ============== SPRINT 2: MATERIALES (O1H4) ==============
+    
+    /**
+     * Subir material a curso
+     */
+    async subirMaterial(materialData) {
+        return this.request('/materiales', {
+            method: 'POST',
+            body: JSON.stringify(materialData)
+        });
+    }
+
+    /**
+     * Obtener materiales de un curso
+     */
+    async obtenerMaterialesCurso(cursoId) {
+        return this.request(`/materiales/curso/${cursoId}`);
+    }
+
+    /**
+     * Eliminar material
+     */
+    async eliminarMaterial(materialId) {
+        return this.request(`/materiales/${materialId}`, {
+            method: 'DELETE'
+        });
+    }
+
+    /**
+     * Actualizar visibilidad de material
+     */
+    async actualizarVisibilidadMaterial(materialId, visible) {
+        return this.request(`/materiales/${materialId}/visibilidad`, {
+            method: 'PUT',
+            body: JSON.stringify({ visible_estudiantes: visible })
+        });
+    }
+
+    // ============== SPRINT 2: ASISTENCIA (O1H4) ==============
+    
+    /**
+     * Registrar asistencia
+     */
+    async registrarAsistencia(asistenciaData) {
+        return this.request('/asistencia', {
+            method: 'POST',
+            body: JSON.stringify(asistenciaData)
+        });
+    }
+
+    /**
+     * Obtener asistencias de un curso
+     */
+    async obtenerAsistenciasCurso(cursoId, fecha = null) {
+        const query = fecha ? `?fecha=${fecha}` : '';
+        return this.request(`/asistencia/curso/${cursoId}${query}`);
+    }
+
+    /**
+     * Obtener asistencias de un estudiante
+     */
+    async obtenerAsistenciasEstudiante(estudianteId) {
+        return this.request(`/asistencia/estudiante/${estudianteId}`);
+    }
+
+    /**
+     * Actualizar asistencia
+     */
+    async actualizarAsistencia(asistenciaId, estado) {
+        return this.request(`/asistencia/${asistenciaId}`, {
+            method: 'PUT',
+            body: JSON.stringify({ estado })
+        });
+    }
+
+    // ============== SPRINT 2: CALIFICACIONES (O1H4) ==============
+    
+    /**
+     * Registrar calificación
+     */
+    async registrarCalificacion(calificacionData) {
+        return this.request('/calificaciones', {
+            method: 'POST',
+            body: JSON.stringify(calificacionData)
+        });
+    }
+
+    /**
+     * Obtener calificaciones de un curso
+     */
+    async obtenerCalificacionesCurso(cursoId) {
+        return this.request(`/calificaciones/curso/${cursoId}`);
+    }
+
+    /**
+     * Obtener calificaciones de un estudiante
+     */
+    async obtenerCalificacionesEstudiante(estudianteId, cursoId = null) {
+        const query = cursoId ? `?curso_id=${cursoId}` : '';
+        return this.request(`/calificaciones/estudiante/${estudianteId}${query}`);
+    }
+
+    /**
+     * Actualizar calificación
+     */
+    async actualizarCalificacion(calificacionId, nota) {
+        return this.request(`/calificaciones/${calificacionId}`, {
+            method: 'PUT',
+            body: JSON.stringify({ nota })
+        });
+    }
+
+    // ============== SPRINT 2: EVALUACIONES (O1H4) ==============
+    
+    /**
+     * Crear evaluación
+     */
+    async crearEvaluacion(evaluacionData) {
+        return this.request('/evaluaciones', {
+            method: 'POST',
+            body: JSON.stringify(evaluacionData)
+        });
+    }
+
+    /**
+     * Obtener evaluaciones de un curso
+     */
+    async obtenerEvaluacionesCurso(cursoId) {
+        return this.request(`/evaluaciones/curso/${cursoId}`);
+    }
+
+    /**
+     * Actualizar evaluación
+     */
+    async actualizarEvaluacion(evaluacionId, evaluacionData) {
+        return this.request(`/evaluaciones/${evaluacionId}`, {
+            method: 'PUT',
+            body: JSON.stringify(evaluacionData)
+        });
+    }
+
+    /**
+     * Eliminar evaluación
+     */
+    async eliminarEvaluacion(evaluacionId) {
+        return this.request(`/evaluaciones/${evaluacionId}`, {
+            method: 'DELETE'
+        });
     }
 }
 

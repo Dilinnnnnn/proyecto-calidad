@@ -3,7 +3,7 @@
  */
 
 // API Client global
-const api = new APIClient('http://127.0.0.1:5000');
+const api = new APIClient('http://localhost:5000');
 
 /**
  * Inicializar aplicación al cargar la página

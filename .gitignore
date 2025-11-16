@@ -36,14 +36,12 @@ MANIFEST
 
 # ============ Base de Datos ============
 # IMPORTANTE: Ignorar la base de datos para que cada usuario cree la suya
-database/plataforma_educativa.db
 database/*.db
 database/*.sqlite
 database/*.sqlite3
 
-# Excepciones: Mantener los scripts de inicialización
+# Excepciones: Mantener solo el script de inicialización
 !database/init_db.py
-!database/crear_usuarios_demo.py
 
 # ============ Variables de Entorno ============
 # Archivo con configuraciones sensibles (tokens, secrets)

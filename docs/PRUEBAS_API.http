@@ -1,0 +1,202 @@
+# Script de Prueba - Sprint 2
+# Verifica que los endpoints básicos funcionen correctamente
+
+## IMPORTANTE: Ejecuta este script después de iniciar el servidor (python run.py)
+
+### 1. Verificar que el servidor esté activo
+GET http://localhost:5000/health
+
+### 2. Obtener información de la API
+GET http://localhost:5000/
+
+### 3. Registrar usuario coordinador de prueba
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "nombre_usuario": "coord_test",
+  "email": "coordinador@test.com",
+  "password": "Test123!",
+  "nombre_completo": "Coordinador de Prueba",
+  "rol": "coordinador"
+}
+
+### 4. Iniciar sesión con coordinador
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "coordinador@test.com",
+  "password": "Test123!"
+}
+
+# Guarda el token de la respuesta anterior
+
+### 5. Registrar usuario docente de prueba
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "nombre_usuario": "doc_test",
+  "email": "docente@test.com",
+  "password": "Test123!",
+  "nombre_completo": "Docente de Prueba",
+  "rol": "docente"
+}
+
+### 6. Registrar usuario estudiante de prueba
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "nombre_usuario": "est_test",
+  "email": "estudiante@test.com",
+  "password": "Test123!",
+  "nombre_completo": "Estudiante de Prueba",
+  "rol": "estudiante"
+}
+
+### 7. Crear curso (reemplaza <TOKEN_COORDINADOR> con tu token)
+POST http://localhost:5000/api/cursos/
+Content-Type: application/json
+Authorization: Bearer <TOKEN_COORDINADOR>
+
+{
+  "nombre": "Desarrollo Web Avanzado",
+  "codigo": "DWA-2025-1",
+  "descripcion": "Curso de prueba de desarrollo web",
+  "creditos": 4,
+  "nivel": "Intermedio",
+  "periodo": "2025-1",
+  "cupo_maximo": 30,
+  "fecha_inicio": "2025-03-01",
+  "fecha_fin": "2025-07-15"
+}
+
+### 8. Ver cursos del coordinador
+GET http://localhost:5000/api/cursos/mis-cursos
+Authorization: Bearer <TOKEN_COORDINADOR>
+
+### 9. Asignar docente al curso (reemplaza IDs según tu caso)
+PUT http://localhost:5000/api/cursos/1/docente
+Content-Type: application/json
+Authorization: Bearer <TOKEN_COORDINADOR>
+
+{
+  "docente_id": 2
+}
+
+### 10. Matricular estudiante
+POST http://localhost:5000/api/cursos/1/matricular
+Content-Type: application/json
+Authorization: Bearer <TOKEN_COORDINADOR>
+
+{
+  "estudiante_id": 3
+}
+
+### 11. Ver estudiantes del curso
+GET http://localhost:5000/api/cursos/1/estudiantes
+Authorization: Bearer <TOKEN_COORDINADOR>
+
+### 12. Iniciar sesión como docente
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "docente@test.com",
+  "password": "Test123!"
+}
+
+### 13. Subir material (reemplaza <TOKEN_DOCENTE>)
+POST http://localhost:5000/api/materiales/
+Content-Type: application/json
+Authorization: Bearer <TOKEN_DOCENTE>
+
+{
+  "curso_id": 1,
+  "titulo": "Introducción al curso",
+  "descripcion": "Material de prueba",
+  "tipo": "pdf",
+  "archivo_url": "https://example.com/intro.pdf",
+  "visible_estudiantes": true
+}
+
+### 14. Ver materiales del curso
+GET http://localhost:5000/api/materiales/curso/1
+Authorization: Bearer <TOKEN_DOCENTE>
+
+### 15. Crear evaluación
+POST http://localhost:5000/api/evaluaciones/
+Content-Type: application/json
+Authorization: Bearer <TOKEN_DOCENTE>
+
+{
+  "curso_id": 1,
+  "titulo": "Examen Parcial 1",
+  "descripcion": "Primer parcial",
+  "tipo": "examen",
+  "peso": 30,
+  "nota_maxima": 20
+}
+
+### 16. Registrar asistencia
+POST http://localhost:5000/api/asistencia/
+Content-Type: application/json
+Authorization: Bearer <TOKEN_DOCENTE>
+
+{
+  "curso_id": 1,
+  "estudiante_id": 3,
+  "estado": "presente",
+  "fecha": "2025-03-05"
+}
+
+### 17. Registrar calificación
+POST http://localhost:5000/api/calificaciones/
+Content-Type: application/json
+Authorization: Bearer <TOKEN_DOCENTE>
+
+{
+  "curso_id": 1,
+  "estudiante_id": 3,
+  "evaluacion_id": 1,
+  "nota": 18
+}
+
+### 18. Ver reporte de calificaciones del curso
+GET http://localhost:5000/api/calificaciones/curso/1/reporte
+Authorization: Bearer <TOKEN_DOCENTE>
+
+### 19. Ver reporte de asistencia del curso
+GET http://localhost:5000/api/asistencia/curso/1/reporte
+Authorization: Bearer <TOKEN_DOCENTE>
+
+### 20. Iniciar sesión como estudiante
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "estudiante@test.com",
+  "password": "Test123!"
+}
+
+### 21. Ver mis cursos (estudiante)
+GET http://localhost:5000/api/cursos/mis-cursos
+Authorization: Bearer <TOKEN_ESTUDIANTE>
+
+### 22. Ver mis calificaciones
+GET http://localhost:5000/api/calificaciones/estudiante/3/curso/1
+Authorization: Bearer <TOKEN_ESTUDIANTE>
+
+### 23. Ver mi asistencia
+GET http://localhost:5000/api/asistencia/estudiante/3/curso/1
+Authorization: Bearer <TOKEN_ESTUDIANTE>
+
+---
+
+## Notas:
+- Usa una extensión como REST Client para VS Code o Postman para ejecutar estas pruebas
+- Reemplaza los tokens <TOKEN_COORDINADOR>, <TOKEN_DOCENTE>, <TOKEN_ESTUDIANTE> con los tokens reales obtenidos en los pasos de login
+- Los IDs pueden variar según tu base de datos, ajústalos según sea necesario
+- Verifica que el servidor esté corriendo en http://localhost:5000

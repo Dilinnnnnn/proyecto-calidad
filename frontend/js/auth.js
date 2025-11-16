@@ -53,17 +53,26 @@ document.getElementById('login-form').addEventListener('submit', async (e) => {
     const identificador = document.getElementById('login-email').value;
     const password = document.getElementById('login-password').value;
     
+    console.log('🔐 Intentando login con:', identificador);
+    
     try {
         const response = await api.login({ identificador, password });
         
+        console.log('📨 Respuesta de login:', response);
+        
         if (response.exito) {
+            console.log('✅ Login exitoso, token guardado');
+            console.log('Token en localStorage:', localStorage.getItem('token'));
+            
             // Cambiar a dashboard y cargar datos
             showDashboardPage();
             await loadDashboard();
         } else {
+            console.error('❌ Login falló:', response.mensaje);
             showError('login-error', response.mensaje || 'Error al iniciar sesión');
         }
     } catch (error) {
+        console.error('❌ Error en login:', error);
         showError('login-error', error.message || 'Error de conexión con el servidor');
     }
 });

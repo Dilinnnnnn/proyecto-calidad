@@ -17,7 +17,7 @@ if __name__ == '__main__':
     import os
     
     # Obtener configuración del entorno
-    host = os.getenv('HOST', '127.0.0.1')
+    host = os.getenv('HOST', '0.0.0.0')  # Cambiado a 0.0.0.0 para aceptar conexiones locales
     port = int(os.getenv('PORT', 5000))
     debug = os.getenv('FLASK_DEBUG', 'True') == 'True'
     
@@ -29,8 +29,12 @@ if __name__ == '__main__':
     print(f"🐛 Debug: {debug}")
     print("=" * 60)
     print("📚 Historias de Usuario implementadas:")
-    print("  ✅ O1H1: Sistema de registro e inicio de sesión")
-    print("  ✅ O1H2: Panel personalizado según rol")
+    print("  Sprint 1:")
+    print("    ✅ O1H1: Sistema de registro e inicio de sesión")
+    print("    ✅ O1H2: Panel personalizado según rol")
+    print("  Sprint 2:")
+    print("    ✅ O1H3: Coordinador - Gestión de cursos")
+    print("    ✅ O1H4: Docente - Materiales, asistencia y calificaciones")
     print("=" * 60)
     print(f"🌐 API disponible en: http://{host}:{port}")
     print("=" * 60)
