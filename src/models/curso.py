@@ -44,11 +44,11 @@ class Curso:
             'docente_id': self.docente_id,
             'coordinador_id': self.coordinador_id,
             'estado': self.estado,
-            'fecha_inicio': self.fecha_inicio.isoformat() if self.fecha_inicio else None,
-            'fecha_fin': self.fecha_fin.isoformat() if self.fecha_fin else None,
+            'fecha_inicio': self.fecha_inicio.isoformat() if isinstance(self.fecha_inicio, datetime) else self.fecha_inicio,
+            'fecha_fin': self.fecha_fin.isoformat() if isinstance(self.fecha_fin, datetime) else self.fecha_fin,
             'horario': self.horario,
             'fecha_creacion': self.fecha_creacion.isoformat() if isinstance(self.fecha_creacion, datetime) else self.fecha_creacion,
-            'fecha_actualizacion': self.fecha_actualizacion.isoformat() if self.fecha_actualizacion else None
+            'fecha_actualizacion': self.fecha_actualizacion.isoformat() if isinstance(self.fecha_actualizacion, datetime) else self.fecha_actualizacion
         }
     
     @staticmethod

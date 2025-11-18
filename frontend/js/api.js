@@ -26,7 +26,6 @@ class APIClient {
         // Log para debug
         console.log('🌐 API Base URL:', this.baseURL);
     }
-    }
 
     /**
      * Realiza una petición HTTP
@@ -218,8 +217,8 @@ class APIClient {
      * Asignar docente a curso
      */
     async asignarDocente(cursoId, docenteId) {
-        return this.request(`/cursos/${cursoId}/asignar-docente`, {
-            method: 'POST',
+        return this.request(`/cursos/${cursoId}/docente`, {
+            method: 'PUT',
             body: JSON.stringify({ docente_id: docenteId })
         });
     }
@@ -239,6 +238,30 @@ class APIClient {
      */
     async listarEstudiantesCurso(cursoId) {
         return this.request(`/cursos/${cursoId}/estudiantes`);
+    }
+
+    // ============== USUARIOS ==============
+    
+    /**
+     * Listar todos los estudiantes
+     */
+    async listarEstudiantes() {
+        return this.request('/usuarios/estudiantes');
+    }
+
+    /**
+     * Listar todos los docentes
+     */
+    async listarDocentes() {
+        return this.request('/usuarios/docentes');
+    }
+
+    /**
+     * Listar todos los usuarios con filtros opcionales
+     */
+    async listarUsuarios(filtros = {}) {
+        const params = new URLSearchParams(filtros);
+        return this.request(`/usuarios/?${params.toString()}`);
     }
 
     // ============== SPRINT 2: MATERIALES (O1H4) ==============

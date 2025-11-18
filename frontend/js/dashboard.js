@@ -212,16 +212,27 @@ async function cargarCursosParaEditar() {
     if (!container) return;
     
     try {
+        console.log('📚 Cargando cursos para editar...');
         const response = await api.listarCursos();
-        if (response.exito && response.cursos) {
-            container.innerHTML = response.cursos.map(curso => `
-                <div class="curso-item">
-                    <strong>${curso.nombre}</strong> (${curso.codigo})
-                    <button onclick="verDetalleCurso(${curso.id})" class="btn btn-sm">👁️ Ver</button>
-                </div>
-            `).join('') || '<p class="info-message">No hay cursos disponibles</p>';
+        console.log('📚 Respuesta cursos editar:', response);
+        
+        if (response && response.exito && response.cursos) {
+            const cursos = response.cursos || [];
+            if (cursos.length > 0) {
+                container.innerHTML = cursos.map(curso => `
+                    <div class="curso-item">
+                        <strong>${curso.nombre}</strong> (${curso.codigo})
+                        <button onclick="verDetalleCurso(${curso.id})" class="btn btn-sm">👁️ Ver</button>
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = '<p class="info-message">No hay cursos disponibles</p>';
+            }
+        } else {
+            container.innerHTML = '<p class="info-message">No hay cursos disponibles</p>';
         }
     } catch (error) {
+        console.error('❌ Error al cargar cursos para editar:', error);
         container.innerHTML = '<p class="error-message">Error al cargar cursos</p>';
     }
 }
@@ -234,16 +245,27 @@ async function cargarCursosParaAsignarDocentes() {
     if (!container) return;
     
     try {
+        console.log('👨‍🏫 Cargando cursos para asignar docentes...');
         const response = await api.listarCursos();
-        if (response.exito && response.cursos) {
-            container.innerHTML = response.cursos.map(curso => `
-                <div class="curso-item">
-                    <strong>${curso.nombre}</strong>
-                    <button onclick="asignarDocenteModal(${curso.id})" class="btn btn-sm">👨‍🏫 Asignar</button>
-                </div>
-            `).join('') || '<p class="info-message">No hay cursos disponibles</p>';
+        console.log('👨‍🏫 Respuesta cursos docentes:', response);
+        
+        if (response && response.exito && response.cursos) {
+            const cursos = response.cursos || [];
+            if (cursos.length > 0) {
+                container.innerHTML = cursos.map(curso => `
+                    <div class="curso-item">
+                        <strong>${curso.nombre}</strong>
+                        <button onclick="asignarDocenteModal(${curso.id})" class="btn btn-sm">👨‍🏫 Asignar</button>
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = '<p class="info-message">No hay cursos disponibles</p>';
+            }
+        } else {
+            container.innerHTML = '<p class="info-message">No hay cursos disponibles</p>';
         }
     } catch (error) {
+        console.error('❌ Error al cargar cursos para docentes:', error);
         container.innerHTML = '<p class="error-message">Error al cargar cursos</p>';
     }
 }
@@ -256,16 +278,27 @@ async function cargarCursosParaMatriculas() {
     if (!container) return;
     
     try {
+        console.log('👥 Cargando cursos para matrículas...');
         const response = await api.listarCursos();
-        if (response.exito && response.cursos) {
-            container.innerHTML = response.cursos.map(curso => `
-                <div class="curso-item">
-                    <strong>${curso.nombre}</strong>
-                    <button onclick="gestionarMatriculas(${curso.id})" class="btn btn-sm">👥 Gestionar</button>
-                </div>
-            `).join('') || '<p class="info-message">No hay cursos disponibles</p>';
+        console.log('👥 Respuesta cursos matrículas:', response);
+        
+        if (response && response.exito && response.cursos) {
+            const cursos = response.cursos || [];
+            if (cursos.length > 0) {
+                container.innerHTML = cursos.map(curso => `
+                    <div class="curso-item">
+                        <strong>${curso.nombre}</strong>
+                        <button onclick="gestionarMatriculas(${curso.id})" class="btn btn-sm">👥 Gestionar</button>
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = '<p class="info-message">No hay cursos disponibles</p>';
+            }
+        } else {
+            container.innerHTML = '<p class="info-message">No hay cursos disponibles</p>';
         }
     } catch (error) {
+        console.error('❌ Error al cargar cursos para matrículas:', error);
         container.innerHTML = '<p class="error-message">Error al cargar cursos</p>';
     }
 }
@@ -278,23 +311,34 @@ async function cargarCursosDocente() {
     if (!container) return;
     
     try {
+        console.log('🎓 Cargando cursos del docente...');
         const response = await api.obtenerCursosDocente();
-        if (response.exito && response.cursos) {
-            container.innerHTML = `
-                <p class="widget-hint">Selecciona un curso para gestionar</p>
-                ${response.cursos.map(curso => `
-                    <div class="curso-item-docente">
-                        <strong>${curso.nombre}</strong> (${curso.codigo})
-                        <div class="curso-actions">
-                            <button onclick="mostrarGestionMateriales(${curso.id})" class="btn btn-sm">📚 Materiales</button>
-                            <button onclick="mostrarGestionAsistencia(${curso.id})" class="btn btn-sm">📋 Asistencia</button>
-                            <button onclick="mostrarGestionCalificaciones(${curso.id})" class="btn btn-sm">📊 Calificaciones</button>
+        console.log('🎓 Respuesta cursos docente:', response);
+        
+        if (response && response.exito && response.cursos) {
+            const cursos = response.cursos || [];
+            if (cursos.length > 0) {
+                container.innerHTML = `
+                    <p class="widget-hint">Selecciona un curso para gestionar</p>
+                    ${cursos.map(curso => `
+                        <div class="curso-item-docente">
+                            <strong>${curso.nombre}</strong> (${curso.codigo})
+                            <div class="curso-actions">
+                                <button onclick="mostrarGestionMateriales(${curso.id})" class="btn btn-sm">📚 Materiales</button>
+                                <button onclick="mostrarGestionAsistencia(${curso.id})" class="btn btn-sm">📋 Asistencia</button>
+                                <button onclick="mostrarGestionCalificaciones(${curso.id})" class="btn btn-sm">📊 Calificaciones</button>
+                            </div>
                         </div>
-                    </div>
-                `).join('')}
-            ` || '<p class="info-message">No tienes cursos asignados</p>';
+                    `).join('')}
+                `;
+            } else {
+                container.innerHTML = '<p class="info-message">📚 No tienes cursos asignados aún.<br><small>El coordinador debe asignarte a un curso.</small></p>';
+            }
+        } else {
+            container.innerHTML = '<p class="info-message">📚 No tienes cursos asignados aún.<br><small>El coordinador debe asignarte a un curso.</small></p>';
         }
     } catch (error) {
+        console.error('❌ Error al cargar cursos del docente:', error);
         container.innerHTML = '<p class="error-message">Error al cargar cursos</p>';
     }
 }

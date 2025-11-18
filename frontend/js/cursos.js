@@ -14,12 +14,20 @@ async function cargarCursos() {
     try {
         const response = await api.listarCursos();
         
-        if (response.exito) {
-            cursosData = response.cursos;
+        console.log('📚 Respuesta de listar cursos:', response);
+        
+        if (response && response.exito) {
+            cursosData = response.cursos || [];
             mostrarListaCursos(cursosData);
+        } else {
+            console.error('❌ Error en respuesta:', response);
+            cursosData = [];
+            mostrarListaCursos([]);
         }
     } catch (error) {
         console.error('Error al cargar cursos:', error);
+        cursosData = [];
+        mostrarListaCursos([]);
         mostrarAlerta('Error al cargar cursos: ' + error.message, 'error');
     }
 }
@@ -216,11 +224,19 @@ async function guardarCurso(event, cursoId = null) {
  * Ver detalle de un curso
  */
 async function verDetalleCurso(cursoId) {
+    if (!cursoId || cursoId === 'undefined' || cursoId === 'null') {
+        mostrarAlerta('ID de curso inválido', 'error');
+        console.error('❌ ID de curso inválido:', cursoId);
+        return;
+    }
+    
     try {
+        console.log('👁️ Obteniendo detalle del curso:', cursoId);
         const response = await api.obtenerCurso(cursoId);
+        console.log('📄 Respuesta detalle curso:', response);
         
-        if (response.exito) {
-            const curso = response.datos.curso;
+        if (response && response.exito && response.curso) {
+            const curso = response.curso;
             
             const html = `
                 <div class="modal-overlay" id="modal-detalle-curso">
@@ -267,8 +283,11 @@ async function verDetalleCurso(cursoId) {
             `;
             
             document.body.insertAdjacentHTML('beforeend', html);
+        } else {
+            mostrarAlerta('No se pudo cargar el detalle del curso', 'error');
         }
     } catch (error) {
+        console.error('Error al cargar detalle del curso:', error);
         mostrarAlerta('Error al cargar detalle del curso: ' + error.message, 'error');
     }
 }
@@ -312,9 +331,21 @@ async function eliminarCurso(cursoId) {
  */
 async function asignarDocenteModal(cursoId) {
     try {
-        // Aquí deberías tener un endpoint para obtener docentes disponibles
-        // Por ahora simularemos algunos docentes
+        // Cargar lista de docentes
+        const response = await api.listarDocentes();
         const curso = cursosData.find(c => c.id === cursoId);
+        
+        if (!curso) {
+            mostrarAlerta('No se encontró la información del curso', 'error');
+            return;
+        }
+        
+        if (!response || !response.exito) {
+            mostrarAlerta('No se pudieron cargar los docentes', 'error');
+            return;
+        }
+        
+        const docentes = response.docentes || [];
         
         const html = `
             <div class="modal-overlay" id="modal-asignar-docente">
@@ -327,9 +358,13 @@ async function asignarDocenteModal(cursoId) {
                         <form onsubmit="asignarDocente(event, ${cursoId})">
                             <div class="form-group">
                                 <label for="docente-id">Seleccionar Docente *</label>
-                                <input type="number" id="docente-id" required 
-                                       placeholder="Ingrese ID del docente">
-                                <small>Nota: Se implementará lista de docentes disponibles</small>
+                                <select id="docente-id" required>
+                                    <option value="">Seleccione un docente</option>
+                                    ${docentes.map(doc => `
+                                        <option value="${doc.id}">${doc.nombre} (${doc.email})</option>
+                                    `).join('')}
+                                </select>
+                                ${docentes.length === 0 ? '<small class="text-warning">No hay docentes disponibles</small>' : ''}
                             </div>
                             
                             <div class="form-actions">
@@ -337,7 +372,7 @@ async function asignarDocenteModal(cursoId) {
                                         class="btn btn-secondary">
                                     Cancelar
                                 </button>
-                                <button type="submit" class="btn btn-primary">
+                                <button type="submit" class="btn btn-primary" ${docentes.length === 0 ? 'disabled' : ''}>
                                     ✅ Asignar Docente
                                 </button>
                             </div>
@@ -349,6 +384,7 @@ async function asignarDocenteModal(cursoId) {
         
         document.body.insertAdjacentHTML('beforeend', html);
     } catch (error) {
+        console.error('Error al cargar docentes:', error);
         mostrarAlerta('Error al abrir modal: ' + error.message, 'error');
     }
 }
@@ -361,15 +397,26 @@ async function asignarDocente(event, cursoId) {
     
     const docenteId = parseInt(document.getElementById('docente-id').value);
     
+    if (!docenteId || isNaN(docenteId)) {
+        mostrarAlerta('Por favor seleccione un docente', 'error');
+        return;
+    }
+    
     try {
+        console.log('📝 Asignando docente:', docenteId, 'al curso:', cursoId);
         const response = await api.asignarDocente(cursoId, docenteId);
+        console.log('✅ Respuesta asignar docente:', response);
         
-        if (response.exito) {
+        if (response && response.exito) {
             mostrarAlerta(response.mensaje, 'success');
             cerrarModal('modal-asignar-docente');
+            // Recargar cursos para actualizar la lista
             await cargarCursos();
+        } else {
+            mostrarAlerta(response?.mensaje || 'Error al asignar docente', 'error');
         }
     } catch (error) {
+        console.error('❌ Error al asignar docente:', error);
         mostrarAlerta('Error al asignar docente: ' + error.message, 'error');
     }
 }
@@ -382,8 +429,13 @@ async function gestionarMatriculas(cursoId) {
         const response = await api.listarEstudiantesCurso(cursoId);
         const curso = cursosData.find(c => c.id === cursoId);
         
-        if (response.exito) {
-            const estudiantes = response.datos.estudiantes;
+        if (!curso) {
+            mostrarAlerta('No se encontró la información del curso', 'error');
+            return;
+        }
+        
+        if (response && response.exito && response.estudiantes) {
+            const estudiantes = response.estudiantes;
             
             const html = `
                 <div class="modal-overlay" id="modal-matriculas">
@@ -419,10 +471,10 @@ async function gestionarMatriculas(cursoId) {
                                         ${estudiantes.map(est => `
                                             <tr>
                                                 <td>${est.estudiante_id}</td>
-                                                <td>${est.nombre_completo || 'N/A'}</td>
+                                                <td>${est.nombre || est.nombre_completo || 'N/A'}</td>
                                                 <td>${est.email || 'N/A'}</td>
                                                 <td><span class="badge badge-${est.estado}">${est.estado}</span></td>
-                                                <td>${est.nota_final !== null ? est.nota_final.toFixed(2) : '-'}</td>
+                                                <td>${est.nota_final !== null && est.nota_final !== undefined ? Number(est.nota_final).toFixed(2) : '-'}</td>
                                             </tr>
                                         `).join('')}
                                     </tbody>
@@ -434,8 +486,11 @@ async function gestionarMatriculas(cursoId) {
             `;
             
             document.body.insertAdjacentHTML('beforeend', html);
+        } else {
+            mostrarAlerta('No se pudieron cargar las matrículas', 'error');
         }
     } catch (error) {
+        console.error('Error al cargar matrículas:', error);
         mostrarAlerta('Error al cargar matrículas: ' + error.message, 'error');
     }
 }
@@ -443,39 +498,58 @@ async function gestionarMatriculas(cursoId) {
 /**
  * Modal para matricular estudiante
  */
-function matricularEstudianteModal(cursoId) {
-    const html = `
-        <div class="modal-overlay" id="modal-matricular">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h2>Matricular Estudiante</h2>
-                    <button onclick="cerrarModal('modal-matricular')" class="btn-close">✕</button>
-                </div>
-                <div class="modal-body">
-                    <form onsubmit="matricularEstudiante(event, ${cursoId})">
-                        <div class="form-group">
-                            <label for="estudiante-id">ID del Estudiante *</label>
-                            <input type="number" id="estudiante-id" required 
-                                   placeholder="Ingrese ID del estudiante">
-                            <small>Nota: Se implementará buscador de estudiantes</small>
-                        </div>
-                        
-                        <div class="form-actions">
-                            <button type="button" onclick="cerrarModal('modal-matricular')" 
-                                    class="btn btn-secondary">
-                                Cancelar
-                            </button>
-                            <button type="submit" class="btn btn-primary">
-                                ✅ Matricular
-                            </button>
-                        </div>
-                    </form>
+async function matricularEstudianteModal(cursoId) {
+    try {
+        // Cargar lista de estudiantes
+        const response = await api.listarEstudiantes();
+        
+        if (!response || !response.exito) {
+            mostrarAlerta('No se pudieron cargar los estudiantes', 'error');
+            return;
+        }
+        
+        const estudiantes = response.estudiantes || [];
+        
+        const html = `
+            <div class="modal-overlay" id="modal-matricular">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2>Matricular Estudiante</h2>
+                        <button onclick="cerrarModal('modal-matricular')" class="btn-close">✕</button>
+                    </div>
+                    <div class="modal-body">
+                        <form onsubmit="matricularEstudiante(event, ${cursoId})">
+                            <div class="form-group">
+                                <label for="estudiante-id">Estudiante *</label>
+                                <select id="estudiante-id" required>
+                                    <option value="">Seleccione un estudiante</option>
+                                    ${estudiantes.map(est => `
+                                        <option value="${est.id}">${est.nombre} (${est.email})</option>
+                                    `).join('')}
+                                </select>
+                                ${estudiantes.length === 0 ? '<small class="text-warning">No hay estudiantes disponibles</small>' : ''}
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" onclick="cerrarModal('modal-matricular')" 
+                                        class="btn btn-secondary">
+                                    Cancelar
+                                </button>
+                                <button type="submit" class="btn btn-primary" ${estudiantes.length === 0 ? 'disabled' : ''}>
+                                    ✅ Matricular
+                                </button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
             </div>
-        </div>
-    `;
-    
-    document.body.insertAdjacentHTML('beforeend', html);
+        `;
+        
+        document.body.insertAdjacentHTML('beforeend', html);
+    } catch (error) {
+        console.error('Error al cargar estudiantes:', error);
+        mostrarAlerta('Error al cargar estudiantes: ' + error.message, 'error');
+    }
 }
 
 /**

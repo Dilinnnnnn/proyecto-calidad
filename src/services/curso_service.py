@@ -56,7 +56,7 @@ class CursoService:
                     if docente:
                         curso_dict['docente'] = {
                             'id': docente.id,
-                            'nombre': f"{docente.nombre} {docente.apellido}",
+                            'nombre': docente.nombre_completo,
                             'email': docente.email
                         }
                 

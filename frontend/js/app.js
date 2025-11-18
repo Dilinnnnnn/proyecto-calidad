@@ -2,8 +2,8 @@
  * Inicialización de la aplicación
  */
 
-// API Client global
-const api = new APIClient('http://localhost:5000');
+// API Client global (sin pasar baseURL para usar detección automática)
+const api = new APIClient();
 
 /**
  * Inicializar aplicación al cargar la página

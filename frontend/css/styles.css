@@ -386,6 +386,8 @@ body {
     flex: 1;
     padding: 30px;
     overflow-y: auto;
+    max-width: 100%;
+    margin: 0 auto;
 }
 
 .welcome-section {
@@ -404,8 +406,9 @@ body {
 /* Widgets Grid */
 .widgets-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    max-width: 100%;
 }
 
 .widget {
@@ -414,6 +417,9 @@ body {
     border-radius: 12px;
     box-shadow: var(--shadow);
     transition: all 0.3s;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
 }
 
 .widget:hover {
@@ -441,6 +447,16 @@ body {
     color: var(--text-secondary);
     font-size: 0.9rem;
     line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.widget-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    overflow-y: auto;
+    max-height: 400px;
 }
 
 /* Settings Panel */
@@ -1036,6 +1052,44 @@ body {
     margin-bottom: 10px;
 }
 
+/* ========== RESPONSIVE - PANTALLAS GRANDES ========== */
+
+/* Pantallas extra grandes (1920px+) */
+@media (min-width: 1920px) {
+    .widgets-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+    
+    .main-content {
+        max-width: 1800px;
+        margin: 0 auto;
+        padding: 30px;
+    }
+}
+
+/* Pantallas grandes (1440px - 1919px) */
+@media (min-width: 1440px) and (max-width: 1919px) {
+    .widgets-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 26px;
+    }
+    
+    .main-content {
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 25px;
+    }
+}
+
+/* Pantallas medianas (1024px - 1439px) */
+@media (min-width: 1024px) and (max-width: 1439px) {
+    .widgets-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+}
+
 /* Responsive */
 @media (max-width: 768px) {
     .dashboard-container {
@@ -1098,31 +1152,36 @@ body {
 .curso-item,
 .curso-item-docente {
     padding: 15px;
-    background: var(--card-bg);
+    background: var(--bg-color);
     border: 1px solid var(--border-color);
     border-radius: 8px;
     margin-bottom: 12px;
     transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .curso-item:hover,
 .curso-item-docente:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-lg);
+    border-color: var(--primary-color);
 }
 
 .curso-item strong,
 .curso-item-docente strong {
-    display: block;
-    margin-bottom: 10px;
     color: var(--text-primary);
     font-size: 1.05rem;
+    flex: 1;
+    min-width: 150px;
 }
 
 .curso-item button,
 .curso-item-docente button {
-    margin-right: 8px;
-    margin-top: 8px;
+    margin: 0;
 }
 
 .curso-actions {

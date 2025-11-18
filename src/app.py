@@ -18,6 +18,7 @@ from src.controllers.curso_controller import curso_bp
 from src.controllers.material_controller import material_bp
 from src.controllers.asistencia_controller import asistencia_bp
 from src.controllers.calificacion_controller import calificacion_bp, evaluacion_bp
+from src.controllers.usuario_controller import usuario_bp
 
 
 def crear_app():
@@ -56,6 +57,7 @@ def crear_app():
     app.register_blueprint(asistencia_bp)
     app.register_blueprint(calificacion_bp)
     app.register_blueprint(evaluacion_bp)
+    app.register_blueprint(usuario_bp)
     
     # Ruta raíz - información de la API
     @app.route('/')
