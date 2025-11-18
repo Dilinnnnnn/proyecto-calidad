@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Rápido - Sistema Educativo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 500px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .qr-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        #qrcode {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .url-box {
+            background: #fff;
+            border: 2px dashed #667eea;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .instructions {
+            text-align: left;
+            margin: 20px 0;
+        }
+        
+        .step {
+            background: #f0f4ff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .step strong {
+            color: #667eea;
+        }
+        
+        .credentials {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .credential-item {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+        }
+        
+        .copy-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 0;
+            transition: background 0.3s;
+        }
+        
+        .copy-btn:hover {
+            background: #5568d3;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #999;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 Sistema Educativo</h1>
+        <p class="subtitle">Acceso desde Dispositivos Móviles</p>
+        
+        <div class="qr-section">
+            <h2 style="color: #667eea; margin-bottom: 15px;">Escanea el QR</h2>
+            <div id="qrcode"></div>
+            <p style="color: #666;">O copia la URL:</p>
+            <div class="url-box" id="url">http://192.168.56.1:8000</div>
+            <button class="copy-btn" onclick="copyURL()">📋 Copiar URL</button>
+        </div>
+        
+        <div class="instructions">
+            <h3 style="color: #667eea; margin-bottom: 15px;">📖 Instrucciones</h3>
+            <div class="step">
+                <strong>1.</strong> Conéctate a la misma WiFi que la PC
+            </div>
+            <div class="step">
+                <strong>2.</strong> Escanea el QR o abre la URL en tu navegador
+            </div>
+            <div class="step">
+                <strong>3.</strong> Inicia sesión con las credenciales de demo
+            </div>
+        </div>
+        
+        <div class="credentials">
+            <h3 style="color: #856404; margin-bottom: 15px;">🔑 Credenciales de Demo</h3>
+            <div class="credential-item">
+                <strong>👨‍💼 Coordinador</strong><br>
+                coordinador@demo.com / Coordinador123
+            </div>
+            <div class="credential-item">
+                <strong>👨‍🏫 Docente</strong><br>
+                docente@demo.com / Docente123
+            </div>
+            <div class="credential-item">
+                <strong>👨‍🎓 Estudiante</strong><br>
+                estudiante@demo.com / Estudiante123
+            </div>
+        </div>
+        
+        <div class="footer">
+            💡 Asegúrate de que el servidor esté corriendo en la PC
+        </div>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        // Generar QR Code
+        const url = document.getElementById('url').textContent;
+        new QRCode(document.getElementById("qrcode"), {
+            text: url,
+            width: 200,
+            height: 200,
+            colorDark: "#667eea",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+        
+        // Copiar URL
+        function copyURL() {
+            const url = document.getElementById('url').textContent;
+            navigator.clipboard.writeText(url).then(() => {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = '✅ Copiado!';
+                btn.style.background = '#28a745';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '#667eea';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

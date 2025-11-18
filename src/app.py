@@ -35,10 +35,11 @@ def crear_app():
     app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'dev-secret-key-change-in-production')
     app.config['JSON_AS_ASCII'] = False  # Para soportar caracteres especiales
     
-    # Habilitar CORS para desarrollo
+    # Habilitar CORS para desarrollo y red local
+    # Permitir acceso desde cualquier dispositivo en la red local
     CORS(app, resources={
         r"/api/*": {
-            "origins": ["http://localhost:8000", "http://127.0.0.1:8000"],
+            "origins": "*",  # Permite todas las IPs de red local
             "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
             "allow_headers": ["Content-Type", "Authorization"],
             "supports_credentials": True

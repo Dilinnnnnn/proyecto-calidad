@@ -2,12 +2,30 @@
  * API Client para comunicación con el backend
  */
 
-const API_BASE_URL = 'http://localhost:5000/api';
+// Detectar automáticamente la URL del backend
+const getBackendURL = () => {
+    // Si accedes desde otro dispositivo, usa la IP del servidor
+    // Si accedes desde localhost, usa localhost
+    const currentHost = window.location.hostname;
+    
+    if (currentHost === 'localhost' || currentHost === '127.0.0.1') {
+        return 'http://localhost:5000/api';
+    } else {
+        // Usar la misma IP desde donde se accede al frontend
+        return `http://${currentHost}:5000/api`;
+    }
+};
+
+const API_BASE_URL = getBackendURL();
 
 class APIClient {
     constructor(baseURL = null) {
         this.baseURL = baseURL ? baseURL + '/api' : API_BASE_URL;
         this.token = localStorage.getItem('token');
+        
+        // Log para debug
+        console.log('🌐 API Base URL:', this.baseURL);
+    }
     }
 
     /**

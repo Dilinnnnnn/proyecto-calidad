@@ -1,0 +1,16 @@
+services:
+  # Backend (Flask API)
+  - type: web
+    name: sistema-educativo-backend
+    env: python
+    region: ohio
+    buildCommand: "pip install -r requirements.txt && python database/init_db.py"
+    startCommand: "gunicorn run:app --bind 0.0.0.0:$PORT"
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: FLASK_DEBUG
+        value: False
+      - key: SECRET_KEY
+        generateValue: true
+    healthCheckPath: /
